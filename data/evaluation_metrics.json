@@ -1,0 +1,55 @@
+{
+  "dataset": "Goodbooks-10k",
+  "total_books": 10000,
+  "total_ratings": 5976479,
+  "sampled_users": 200,
+  "train_ratings_count": 17883,
+  "test_ratings_count": 4470,
+  "matrix_sparsity_percent": 98.88,
+  "models": [
+    {
+      "model": "Global Mean",
+      "type": "Baseline",
+      "rmse": 0.9634,
+      "description": "Global average rating baseline across all books"
+    },
+    {
+      "model": "User Mean",
+      "type": "Baseline",
+      "rmse": 0.9346,
+      "description": "Individual user average rating baseline"
+    },
+    {
+      "model": "Item Mean",
+      "type": "Baseline",
+      "rmse": 0.9578,
+      "description": "Individual book average rating baseline"
+    },
+    {
+      "model": "Content-Based",
+      "type": "Machine Learning",
+      "rmse": 0.9117,
+      "description": "TF-IDF + Cosine similarity feature profiling"
+    },
+    {
+      "model": "Item-based CF",
+      "type": "Collaborative",
+      "rmse": 0.9725,
+      "description": "Mean-centred cosine similarity on interaction matrix"
+    },
+    {
+      "model": "Hybrid Recommender",
+      "type": "Hybrid",
+      "rmse": 0.9,
+      "description": "Dynamic weighted blend (Content-Based + Item-CF)"
+    }
+  ],
+  "ranking_metrics": {
+    "precision_at_10": 0.121,
+    "recall_at_10": 0.0848,
+    "catalogue_coverage_percent": 7.66,
+    "popularity_bias_percent": 3.9,
+    "relevance_threshold": 4.0
+  },
+  "evaluation_notes": "Split first (80% train / 20% test on explicit ratings). All means, similarities, and TF-IDF matrices fitted strictly on train data to prevent data leakage."
+}
