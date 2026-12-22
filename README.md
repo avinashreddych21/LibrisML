@@ -18,18 +18,15 @@ Developed as the academic project for **CSE 303: Machine Learning** (Semester 3,
 
 ---
 
-## 👥 Authors & Academic Credits
+## 👤 Author & Academic Credits
 
 - **Course:** `CSE 303: Machine Learning`
 - **Institution:** Department of Computer Science & Engineering, SRM University -- AP
 - **Course Instructors:**
   - **Dr. Ch. Anil Carie**, Assistant Professor / Course Instructor
   - **Mr. Ajay Dilip Kumar Marapatla**, Course Faculty
-- **Project Team Members:**
-  1. **Marisa Amith Ratna** (`AP24110012110`)
-  2. **Bhamumik Hinunia** (`AP24110010182`)
-  3. **Chinthalacheruvu Avinash Reddy** (`AP24110010136`)
-  4. **Saurav Shankar** (`AP24110010128`)
+- **Author:**
+  - **Chinthalacheruvu Avinash Reddy** (`AP24110010136`)
 
 ---
 

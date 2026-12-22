@@ -133,10 +133,7 @@
 \begin{tabularx}{\textwidth}{X r}
 \textbf{Name (s) of the student ( s)} & \textbf{Registration No.} \\
 -------------------------------- & -------------------------- \\
-1. Marisa Amith Ratna & AP24110012110 \\
-2. Bhamumik Hinunia & AP24110010182 \\
-3. Chinthalacheruvu Avinash Reddy & AP24110010136 \\
-4. Saurav Shankar & AP24110010128 \\
+1. Chinthalacheruvu Avinash Reddy & AP24110010136 \\
 \end{tabularx}}
 \end{singlespace}
 
@@ -171,7 +168,7 @@
 \end{center}
 
 \noindent {\fontfamily{ptm}\fontsize{12}{20}\selectfont
-This is to certify that the project entitled \textbf{Personalized Book Recommendation System using Machine Learning} has been successfully completed by \textbf{Marisa Amith Ratna} (Roll Number: \textbf{AP24110012110}), \textbf{Bhamumik Hinunia} (Roll Number: \textbf{AP24110010182}), \textbf{Chinthalacheruvu Avinash Reddy} (Roll Number: \textbf{AP24110010136}), and \textbf{Saurav Shankar} (Roll Number: \textbf{AP24110010128}) as a required academic component of the course \textit{CSE 303: Machine Learning} during Semester 3 of Academic Year 2025-26 in the Department of Computer Science and Engineering at SRM University, AP. This work was executed under the guidance of the undersigned and is deemed to have successfully met all course requirements as of \textbf{July 31, 2026}.}
+This is to certify that the project entitled \textbf{Personalized Book Recommendation System using Machine Learning} has been successfully completed by \textbf{Chinthalacheruvu Avinash Reddy} (Roll Number: \textbf{AP24110010136}) as a required academic component of the course \textit{CSE 303: Machine Learning} during Semester 3 of Academic Year 2025-26 in the Department of Computer Science and Engineering at SRM University, AP. This work was executed under the guidance of the undersigned and is deemed to have successfully met all course requirements as of \textbf{July 31, 2026}.}
 
 \vspace{5.0cm}
 
@@ -223,10 +220,7 @@ Finally, we express our gratitude to our fellow classmates, laboratory colleague
 
 \vspace{1.8cm}
 \begin{flushright}
-\textbf{Marisa Amith Ratna} \\
-\textbf{Bhamumik Hinunia} \\
-\textbf{Chinthalacheruvu Avinash Reddy} \\
-\textbf{Saurav Shankar}
+\textbf{Chinthalacheruvu Avinash Reddy}
 \end{flushright}
 
 \newpage
@@ -238,7 +232,7 @@ Finally, we express our gratitude to our fellow classmates, laboratory colleague
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
 
-This project, conducted by Marisa Amith Ratna, Bhamumik Hinunia, Chinthalacheruvu Avinash Reddy, and Saurav Shankar under the guidance of Dr. Ch. Anil Carie and Mr. Ajay Dilip Kumar Marapatla for the course CSE 303: Machine Learning at SRM University--AP, presents LibrisML: an end-to-end personalized book recommendation system utilizing machine learning. Digital reading platforms often suffer from catalog information overload, severe matrix sparsity, and cold-start limitations. To resolve these challenges, the system was developed on the Goodbooks-10k corpus (10,000 books, 53,424 users, and 5,976,479 ratings with 98.88\% matrix sparsity). We engineered a modular architecture featuring a 6,000-feature TF-IDF Content-Based model with mean-centered user taste vectors, an adjusted cosine Item-based Collaborative Filtering model, and a dynamic linear Hybrid Recommender governed by a tunable $\alpha$ parameter. Additionally, a real-time behavioral telemetry engine was implemented to track active viewing duration via the Page Visibility API, star rating deviations, library saves, and dislike penalties. Offline evaluation on a leak-free 80/20 train/test split demonstrated that the Hybrid Recommender achieved a Test RMSE of 0.8231, outperforming the Global Mean baseline by 18.0\%. The system achieved a Precision@10 of 9.30\%, Recall@10 of 6.44\%, and a low Popularity Bias of 4.90\%, proving effective long-tail catalog discovery.
+This project, conducted by Chinthalacheruvu Avinash Reddy under the guidance of Dr. Ch. Anil Carie and Mr. Ajay Dilip Kumar Marapatla for the course CSE 303: Machine Learning at SRM University--AP, presents LibrisML: an end-to-end personalized book recommendation system utilizing machine learning. Digital reading platforms often suffer from catalog information overload, severe matrix sparsity, and cold-start limitations. To resolve these challenges, the system was developed on the Goodbooks-10k corpus (10,000 books, 53,424 users, and 5,976,479 ratings with 98.88\% matrix sparsity). We engineered a modular architecture featuring a 6,000-feature TF-IDF Content-Based model with mean-centered user taste vectors, an adjusted cosine Item-based Collaborative Filtering model, and a dynamic linear Hybrid Recommender governed by a tunable $\alpha$ parameter. Additionally, a real-time behavioral telemetry engine was implemented to track active viewing duration via the Page Visibility API, star rating deviations, library saves, and dislike penalties. Offline evaluation on a leak-free 80/20 train/test split demonstrated that the Hybrid Recommender achieved a Test RMSE of 0.8231, outperforming the Global Mean baseline by 18.0\%. The system achieved a Precision@10 of 9.30\%, Recall@10 of 6.44\%, and a low Popularity Bias of 4.90\%, proving effective long-tail catalog discovery.
 
 \vspace{1em}
 \noindent \textbf{Keywords:} Recommender Systems, Machine Learning, Collaborative Filtering, Content-Based Filtering, Hybrid Recommender, TF-IDF, Telemetry, Goodbooks-10k.
@@ -654,11 +648,11 @@ Fig.~\ref{fig:ui_dashboard} illustrates the LibrisML user interface, showing the
 \label{fig:ui_dashboard}
 \end{figure*}
 
-In live simulations using the user profile Amith (whose initial reading profile focuses on George Orwell and classic dystopian fiction):
+In live simulations using the user profile Avinash (whose initial reading profile focuses on George Orwell and classic dystopian fiction):
 \begin{enumerate}
-    \item When Amith assigns a 5-star rating to Jane Austen's \textit{Pride and Prejudice}, the taste profile immediately shifts: classic 19th-century literature (\textit{Emma}, \textit{Jane Eyre}, \textit{Sense and Sensibility}) enters the top-5 recommendations.
-    \item When Amith actively views \textit{The Hunger Games} modal for 24 seconds, the active session is logged via the Page Visibility API, boosting the young-adult adventure tag by $+0.40$.
-    \item When Amith dislikes an uninteresting recommendation, the title is instantly filtered from future discovery lists, and high-similarity duplicates receive a $-1.5$ cosine penalty.
+    \item When Avinash assigns a 5-star rating to Jane Austen's \textit{Pride and Prejudice}, the taste profile immediately shifts: classic 19th-century literature (\textit{Emma}, \textit{Jane Eyre}, \textit{Sense and Sensibility}) enters the top-5 recommendations.
+    \item When Avinash actively views \textit{The Hunger Games} modal for 24 seconds, the active session is logged via the Page Visibility API, boosting the young-adult adventure tag by $+0.40$.
+    \item When Avinash dislikes an uninteresting recommendation, the title is instantly filtered from future discovery lists, and high-similarity duplicates receive a $-1.5$ cosine penalty.
 \end{enumerate}
 
 \section{Discussion and Significant Discrepancy Analysis}

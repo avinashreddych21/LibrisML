@@ -416,7 +416,7 @@ def create_ui_dashboard(filepath):
     ax.add_patch(nav)
     ax.text(3.5, 93.5, "LibrisML", fontsize=22, fontweight='bold', color='white', va='center')
     ax.text(18.5, 93.5, "Personalized Book Recommender Platform", fontsize=14, fontweight='bold', color='#94A3B8', va='center')
-    ax.text(96.5, 93.5, "Active Profile: Amith (AP24)", fontsize=14, fontweight='bold', color='#FDE047', va='center', ha='right')
+    ax.text(96.5, 93.5, "Active Profile: Avinash (AP24)", fontsize=14, fontweight='bold', color='#FDE047', va='center', ha='right')
     
     # Left Navigation Sidebar (Width = 22.5 units)
     side = patches.Rectangle((1, 1), 22.5, 87, facecolor='#1E293B')
