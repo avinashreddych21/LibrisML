@@ -11,7 +11,7 @@
 An end-to-end, production-grade **Personalized Book Recommendation System** that learns dynamically from user preferences and reading behavior in real time. Built with a modular **Python Machine Learning engine (`ml/`)**, a high-performance **FastAPI asynchronous backend**, an indexed **SQLite persistence layer**, and an interactive **React 19 + TypeScript** web application.
 
 <p align="center">
-  <img src="report/figures/recommender_ui_dashboard.png" alt="LibrisML Recommendation System UI Dashboard" width="100%" />
+  <img src="report/figures/recommender_ui_live.png" alt="LibrisML Live React Dashboard" width="100%" />
 </p>
 
 Developed as the academic project for **CSE 303: Machine Learning** (Semester 3, Academic Year 2025–26) at the **Department of Computer Science and Engineering, SRM University -- AP**.
