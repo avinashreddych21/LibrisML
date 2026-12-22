@@ -120,23 +120,23 @@ def seed_demo_users():
 
     print("Seeding initial demo user profiles...")
 
-    # Amith - Primary Profile
+    # Avinash - Primary Profile
     cursor.execute("""
     INSERT INTO users (user_id, name, bio, avatar)
     VALUES (?, ?, ?, ?)
-    """, ("amith", "Amith", "AI & Machine Learning engineer exploring personalized book recommendations.", "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150"))
+    """, ("avinash", "Avinash", "AI & Machine Learning engineer exploring personalized book recommendations.", "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150"))
 
     cursor.execute("""
     INSERT INTO user_preferences (user_id, favorite_genres, favorite_authors)
     VALUES (?, ?, ?)
-    """, ("amith", json.dumps(["Science Fiction", "Mystery & Thriller", "Classics"]), json.dumps(["George Orwell", "Frank Herbert", "Arthur Conan Doyle"])))
+    """, ("avinash", json.dumps(["Science Fiction", "Mystery & Thriller", "Classics"]), json.dumps(["George Orwell", "Frank Herbert", "Arthur Conan Doyle"])))
 
     for bid, r in [(124, 5.0), (13, 5.0), (48, 4.5), (107, 4.0)]:
-        cursor.execute("INSERT OR REPLACE INTO user_ratings (user_id, book_id, rating) VALUES (?, ?, ?)", ("amith", bid, r))
+        cursor.execute("INSERT OR REPLACE INTO user_ratings (user_id, book_id, rating) VALUES (?, ?, ?)", ("avinash", bid, r))
 
-    cursor.execute("INSERT OR REPLACE INTO user_library (user_id, book_id, status) VALUES (?, ?, ?)", ("amith", 124, "read"))
-    cursor.execute("INSERT OR REPLACE INTO user_library (user_id, book_id, status) VALUES (?, ?, ?)", ("amith", 13, "read"))
-    cursor.execute("INSERT OR REPLACE INTO user_library (user_id, book_id, status) VALUES (?, ?, ?)", ("amith", 188, "saved"))
+    cursor.execute("INSERT OR REPLACE INTO user_library (user_id, book_id, status) VALUES (?, ?, ?)", ("avinash", 124, "read"))
+    cursor.execute("INSERT OR REPLACE INTO user_library (user_id, book_id, status) VALUES (?, ?, ?)", ("avinash", 13, "read"))
+    cursor.execute("INSERT OR REPLACE INTO user_library (user_id, book_id, status) VALUES (?, ?, ?)", ("avinash", 188, "saved"))
 
     # Aarav Sharma - Sci-Fi / Tech enthusiast
     cursor.execute("""

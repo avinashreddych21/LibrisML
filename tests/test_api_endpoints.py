@@ -33,7 +33,7 @@ def test_list_users():
     users = res.json()
     assert len(users) >= 3
     user_ids = [u["user_id"] for u in users]
-    assert "amith" in user_ids
+    assert "avinash" in user_ids
     assert "aarav" in user_ids
     assert "priya" in user_ids
     assert "reviewer" in user_ids
@@ -94,35 +94,35 @@ def test_simulate_interaction_endpoint():
 
 def test_dislike_and_undo_endpoints():
     # 1. Dislike book 52
-    res = client.post("/api/users/amith/dislike", json={"book_id": 52})
+    res = client.post("/api/users/avinash/dislike", json={"book_id": 52})
     assert res.status_code == 200
     assert res.json()["disliked"] is True
 
     # 2. Verify book 52 is not in recommendations
-    recs = client.get("/api/recommendations/amith/for-you?limit=10").json()["recommendations"]
+    recs = client.get("/api/recommendations/avinash/for-you?limit=10").json()["recommendations"]
     assert 52 not in [b["book_id"] for b in recs]
 
     # 3. Undo dislike
-    undo_res = client.delete("/api/users/amith/dislike/52")
+    undo_res = client.delete("/api/users/avinash/dislike/52")
     assert undo_res.status_code == 200
     assert undo_res.json()["disliked"] is False
 
 
 def test_toggle_like_endpoint():
     # Like
-    res1 = client.post("/api/users/amith/toggle-like", json={"book_id": 1})
+    res1 = client.post("/api/users/avinash/toggle-like", json={"book_id": 1})
     assert res1.status_code == 200
     assert res1.json()["liked"] is True
 
     # Unlike
-    res2 = client.post("/api/users/amith/toggle-like", json={"book_id": 1})
+    res2 = client.post("/api/users/avinash/toggle-like", json={"book_id": 1})
     assert res2.status_code == 200
     assert res2.json()["liked"] is False
 
 
 def test_record_view_duration_endpoint():
     # Engaged view (20 seconds)
-    res = client.post("/api/users/amith/interactions/view-duration", json={
+    res = client.post("/api/users/avinash/interactions/view-duration", json={
         "book_id": 4,
         "duration_seconds": 20.0
     })
@@ -132,7 +132,7 @@ def test_record_view_duration_endpoint():
     assert data["action"] == "view_engaged"
 
     # Brief view (< 1.0s)
-    res_brief = client.post("/api/users/amith/interactions/view-duration", json={
+    res_brief = client.post("/api/users/avinash/interactions/view-duration", json={
         "book_id": 4,
         "duration_seconds": 0.5
     })
@@ -141,7 +141,7 @@ def test_record_view_duration_endpoint():
 
 
 def test_activity_stream_endpoint():
-    res = client.get("/api/users/amith/activity?limit=10")
+    res = client.get("/api/users/avinash/activity?limit=10")
     assert res.status_code == 200
     data = res.json()
     assert isinstance(data, list)
@@ -153,18 +153,18 @@ def test_activity_stream_endpoint():
 
 
 def test_user_insights_endpoint():
-    res = client.get("/api/users/amith/insights")
+    res = client.get("/api/users/avinash/insights")
     assert res.status_code == 200
     data = res.json()
-    assert data["user_id"] == "amith"
+    assert data["user_id"] == "avinash"
     assert "profile_summary" in data
     assert "positive_signals_count" in data["profile_summary"]
 
 
 def test_refresh_recommendations_endpoint():
-    res = client.post("/api/recommendations/amith/refresh?algorithm=hybrid&limit=6")
+    res = client.post("/api/recommendations/avinash/refresh?algorithm=hybrid&limit=6")
     assert res.status_code == 200
     data = res.json()
-    assert data["user_id"] == "amith"
+    assert data["user_id"] == "avinash"
     assert "refreshed_at" in data
     assert len(data["recommendations"]) == 6

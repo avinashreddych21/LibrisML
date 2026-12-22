@@ -16,7 +16,7 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [users, setUsers] = useState<User[]>([]);
-  const [currentUserId, setCurrentUserIdState] = useState<string>('amith');
+  const [currentUserId, setCurrentUserIdState] = useState<string>('avinash');
   const [profileSummary, setProfileSummary] = useState<UserProfileSummary | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -27,8 +27,8 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const uList = await api.getUsers();
         setUsers(uList);
         if (uList.length > 0 && !uList.find(u => u.user_id === currentUserId)) {
-          const amithUser = uList.find(u => u.user_id === 'amith');
-          setCurrentUserIdState(amithUser ? amithUser.user_id : uList[0].user_id);
+          const defaultUser = uList.find(u => u.user_id === 'avinash');
+          setCurrentUserIdState(defaultUser ? defaultUser.user_id : uList[0].user_id);
         }
       } catch (err) {
         console.error('Failed to load users:', err);

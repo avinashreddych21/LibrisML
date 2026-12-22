@@ -35,7 +35,7 @@ class CreateUser(BaseModel):
 def list_users():
     conn = get_db()
     cursor = conn.cursor()
-    cursor.execute("SELECT user_id, name, bio, avatar, created_at FROM users ORDER BY CASE WHEN user_id = 'amith' THEN 0 ELSE 1 END, created_at ASC")
+    cursor.execute("SELECT user_id, name, bio, avatar, created_at FROM users ORDER BY CASE WHEN user_id = 'avinash' THEN 0 ELSE 1 END, created_at ASC")
     users = [dict(row) for row in cursor.fetchall()]
     conn.close()
     return users

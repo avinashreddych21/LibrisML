@@ -68,13 +68,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
             <div className="flex items-center gap-2 bg-stone-100 p-1 rounded-xl border border-stone-200">
               <span className="text-xs font-medium text-stone-500 pl-2 hidden lg:inline">Active User:</span>
               <select
-                value={currentUser?.user_id || 'amith'}
+                value={currentUser?.user_id || 'avinash'}
                 onChange={(e) => setCurrentUserId(e.target.value)}
                 className="bg-white text-stone-800 text-xs font-semibold py-1.5 px-2.5 rounded-lg border border-stone-300 shadow-2xs focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
               >
                 {users.map((u) => (
                   <option key={u.user_id} value={u.user_id}>
-                    {u.name} {u.user_id === 'amith' ? '(Active Profile)' : u.user_id === 'aarav' ? '(Sci-Fi)' : u.user_id === 'priya' ? '(Romance)' : '(Cold-Start)'}
+                    {u.name} {u.user_id === 'avinash' ? '(Active Profile)' : u.user_id === 'aarav' ? '(Sci-Fi)' : u.user_id === 'priya' ? '(Romance)' : '(Cold-Start)'}
                   </option>
                 ))}
               </select>

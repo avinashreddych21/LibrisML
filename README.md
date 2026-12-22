@@ -50,7 +50,7 @@ Developed as the academic project for **CSE 303: Machine Learning** (Semester 3,
 - **Authentic External ISBN Metadata:**
   - Live ISBN-10/13 caching pipeline fetching authentic book synopses from OpenLibrary and Google Books APIs with zero hallucinations.
 - **Interactive Multi-Profile Switcher:**
-  - Switch between active user profiles (*Amith*, *Aarav Sharma*, *Priya Patel*, *Prof. Reviewer*) to demonstrate real-time profile adaptations.
+  - Switch between active user profiles (*Avinash*, *Aarav Sharma*, *Priya Patel*, *Prof. Reviewer*) to demonstrate real-time profile adaptations.
 
 ---
 
