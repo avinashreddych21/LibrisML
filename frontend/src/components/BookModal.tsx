@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Star, ShoppingBag, Sparkles, Tag, Heart, ThumbsDown, Clock, Bookmark, BookOpen } from 'lucide-react';
+import { X, Star, ShoppingBag, Sparkles, Tag, Heart, ThumbsDown, BookOpen } from 'lucide-react';
 import { Book } from '../types';
 import { api } from '../services/api';
 import { useUser } from '../context/UserContext';
@@ -20,6 +20,32 @@ export const BookModal: React.FC<BookModalProps> = ({ book, onClose, onRefresh }
   const [disliked, setDisliked] = useState<boolean>(book?.is_disliked || false);
   const [purchaseSuccess, setPurchaseSuccess] = useState(false);
   const [imgError, setImgError] = useState(false);
+  const [activeBook, setActiveBook] = useState<Book | null>(book);
+  const modalBodyRef = useRef<HTMLDivElement>(null);
+
+  // Sync activeBook when parent passes a different book
+  useEffect(() => {
+    setActiveBook(book);
+  }, [book]);
+
+  // Close modal on Escape key and lock background page scroll
+  useEffect(() => {
+    if (!activeBook) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [Boolean(activeBook), onClose]);
 
   // Active viewing duration tracking (Section 5.F)
   const activeDurationRef = useRef<number>(0);
@@ -28,13 +54,19 @@ export const BookModal: React.FC<BookModalProps> = ({ book, onClose, onRefresh }
   const reportedRef = useRef<boolean>(false);
 
   useEffect(() => {
-    if (!book) return;
-    setDetails(book);
-    setRating(book.user_rating || null);
-    setStatus(book.library_status || '');
-    setLiked(book.is_liked || false);
-    setDisliked(book.is_disliked || false);
+    if (!activeBook) return;
+    setDetails(activeBook);
+    setRating(activeBook.user_rating || null);
+    setStatus(activeBook.library_status || '');
+    setLiked(activeBook.is_liked || false);
+    setDisliked(activeBook.is_disliked || false);
     setPurchaseSuccess(false);
+    setImgError(false);
+
+    // Scroll modal back to top when switching books
+    if (modalBodyRef.current) {
+      modalBodyRef.current.scrollTop = 0;
+    }
 
     // Reset duration timers
     activeDurationRef.current = 0;
@@ -59,11 +91,14 @@ export const BookModal: React.FC<BookModalProps> = ({ book, onClose, onRefresh }
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     // Fetch full details and similar books
+    let cancelled = false;
     const fetchFull = async () => {
       try {
-        const res = await api.getBookDetails(book.book_id);
-        setDetails({ ...book, ...res.book });
-        setSimilarBooks(res.similar_books);
+        const res = await api.getBookDetails(activeBook.book_id);
+        if (!cancelled) {
+          setDetails({ ...activeBook, ...res.book });
+          setSimilarBooks(res.similar_books);
+        }
       } catch (err) {
         console.error(err);
       }
@@ -72,21 +107,22 @@ export const BookModal: React.FC<BookModalProps> = ({ book, onClose, onRefresh }
 
     // Clean up and report viewing duration on unmount / modal close (Section 5.F.4 & 5.F.5)
     return () => {
+      cancelled = true;
       document.removeEventListener('visibilitychange', handleVisibilityChange);
-      if (!reportedRef.current && currentUser && book) {
+      if (!reportedRef.current && currentUser && activeBook) {
         let finalSec = activeDurationRef.current;
         if (!isHiddenRef.current) {
           finalSec += (Date.now() - lastActiveTimestampRef.current) / 1000;
         }
         reportedRef.current = true;
         if (finalSec >= 1.0) {
-          api.recordViewingDuration(currentUser.user_id, book.book_id, Math.min(finalSec, 300.0)).catch(() => {});
+          api.recordViewingDuration(currentUser.user_id, activeBook.book_id, Math.min(finalSec, 300.0)).catch(() => {});
         }
       }
     };
-  }, [book?.book_id, currentUser?.user_id]);
+  }, [activeBook?.book_id, currentUser?.user_id]);
 
-  if (!book || !details) return null;
+  if (!activeBook || !details) return null;
 
   const handleRate = async (star: number) => {
     if (!currentUser) return;
@@ -165,20 +201,30 @@ export const BookModal: React.FC<BookModalProps> = ({ book, onClose, onRefresh }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-stone-900/60 backdrop-blur-xs overflow-y-auto">
-      <div 
+    <div
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={details.title}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-stone-900/65 backdrop-blur-xs"
+    >
+      <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden my-8"
+        className="relative w-full max-w-3xl max-h-[90vh] flex flex-col bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden"
       >
-        {/* Close Button */}
+        {/* Always-visible Close Button */}
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 p-2 text-stone-400 hover:text-stone-700 bg-white/80 hover:bg-white rounded-full transition shadow-xs"
+          aria-label="Close modal"
+          title="Close (Esc)"
+          className="absolute top-3.5 right-3.5 z-20 p-2 text-stone-600 hover:text-stone-900 bg-white/95 hover:bg-stone-100 border border-stone-200 rounded-full transition shadow-sm cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
-        <div className="p-6 sm:p-8 flex flex-col md:flex-row gap-6 sm:gap-8">
+        <div ref={modalBodyRef} className="overflow-y-auto flex-1 overscroll-contain">
+          <div className="p-5 sm:p-8 flex flex-col md:flex-row gap-6 sm:gap-8">
           {/* Cover Column */}
           <div className="w-full md:w-56 shrink-0 flex flex-col items-center">
             <div className="w-44 md:w-full aspect-2/3 rounded-2xl overflow-hidden shadow-lg border border-stone-200 bg-stone-100">
@@ -246,7 +292,7 @@ export const BookModal: React.FC<BookModalProps> = ({ book, onClose, onRefresh }
           <div className="flex-1 flex flex-col justify-between">
             <div>
               {/* Genre, Year, ISBN */}
-              <div className="flex flex-wrap items-center gap-2 mb-2">
+              <div className="flex flex-wrap items-center gap-2 mb-2 pr-10">
                 <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
                   {details.primary_genre}
                 </span>
@@ -408,7 +454,7 @@ export const BookModal: React.FC<BookModalProps> = ({ book, onClose, onRefresh }
 
         {/* Similar Books Section */}
         {similarBooks.length > 0 && (
-          <div className="bg-stone-50 p-6 border-t border-stone-200">
+          <div className="bg-stone-50 p-5 sm:p-6 border-t border-stone-200">
             <h4 className="text-xs font-bold uppercase tracking-wider text-stone-600 mb-3 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
               <span>Readers Also Liked (Content Similarity)</span>
@@ -417,7 +463,7 @@ export const BookModal: React.FC<BookModalProps> = ({ book, onClose, onRefresh }
               {similarBooks.map((sb) => (
                 <div
                   key={sb.book_id}
-                  onClick={() => setDetails(sb)}
+                  onClick={() => setActiveBook(sb)}
                   className="bg-white p-2 rounded-xl border border-stone-200 shadow-2xs hover:shadow-md cursor-pointer transition text-left"
                 >
                   <div className="aspect-2/3 bg-stone-200 rounded-lg overflow-hidden mb-1.5">
@@ -441,6 +487,7 @@ export const BookModal: React.FC<BookModalProps> = ({ book, onClose, onRefresh }
             </div>
           </div>
         )}
+        </div>
       </div>
     </div>
   );
