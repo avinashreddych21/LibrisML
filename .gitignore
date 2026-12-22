@@ -58,3 +58,4 @@ Thumbs.db
 # To download full 72MB ratings.csv for full model retraining: python scripts/download_data.py
 # ==============================================================================
 data/ratings.csv
+report/

@@ -11,7 +11,7 @@
 An end-to-end, production-grade **Personalized Book Recommendation System** that learns dynamically from user preferences and reading behavior in real time. Built with a modular **Python Machine Learning engine (`ml/`)**, a high-performance **FastAPI asynchronous backend**, an indexed **SQLite persistence layer**, and an interactive **React 19 + TypeScript** web application.
 
 <p align="center">
-  <img src="report/figures/recommender_ui_live.png" alt="LibrisML Live React Dashboard" width="100%" />
+  <img src="assets/recommender_ui_live.png" alt="LibrisML Live React Dashboard" width="100%" />
 </p>
 
 Developed as the academic project for **CSE 303: Machine Learning** (Semester 3, Academic Year 2025–26) at the **Department of Computer Science and Engineering, SRM University -- AP**.
@@ -54,7 +54,7 @@ Developed as the academic project for **CSE 303: Machine Learning** (Semester 3,
 ## 🏗️ System Architecture
 
 <p align="center">
-  <img src="report/figures/system_architecture.png" alt="LibrisML System Architecture" width="100%" />
+  <img src="assets/system_architecture.png" alt="LibrisML System Architecture" width="100%" />
 </p>
 
 ```text
@@ -91,7 +91,7 @@ Developed as the academic project for **CSE 303: Machine Learning** (Semester 3,
 ## 📊 Offline Benchmark Evaluation Results
 
 <p align="center">
-  <img src="report/figures/model_rmse_comparison.png" alt="Model Predictive Accuracy RMSE Comparison" width="85%" />
+  <img src="assets/model_rmse_comparison.png" alt="Model Predictive Accuracy RMSE Comparison" width="85%" />
 </p>
 
 Evaluated on the **Goodbooks-10k** dataset ($10,000$ books, $53,424$ users, $5,976,479$ ratings, $98.88\%$ matrix sparsity) using a leak-free 80/20 train/test partition ($N_{\text{test}} = 223,481$ ratings):
@@ -221,10 +221,7 @@ recommendation-system/
 │   ├── tfidf_matrix.npz      # 6,000-dimensional TF-IDF sparse matrix
 │   ├── top_similar_books.json# Precomputed item-item similarities
 │   └── evaluation_metrics.json# Benchmark results
-├── report/                   # Academic Project Report
-│   ├── Project_Report.tex    # Full LaTeX report (CSE 303 format)
-│   ├── generate_report_figures.py # Matplotlib diagram generator
-│   └── figures/              # 10 high-resolution report diagrams
+├── assets/                   # README screenshots & architecture diagrams
 ├── scripts/                  # Data engineering utilities
 │   ├── download_data.py      # Dataset downloader
 │   └── prepare_data.py       # Preprocessing runner
@@ -250,16 +247,6 @@ recommendation-system/
 | `POST` | `/api/users/{id}/rate` | Record explicit 1–5 star rating and trigger dynamic re-ranking |
 | `POST` | `/api/users/{id}/dislike` | Apply negative feedback penalty and filter book |
 | `GET` | `/api/analytics/model-performance` | Fetch offline benchmark metrics (RMSE, Precision, Recall, Coverage) |
-
----
-
-## 📜 Academic Project Report
-
-The complete academic project report formatted strictly according to the **SRM University -- AP Guidelines** is located in [`report/Project_Report.tex`](report/Project_Report.tex). It includes:
-- Cover Page & Official Course Certificate
-- Detailed Mathematical Formulations & Derivations
-- Literature Survey & Problem Assumptions
-- 10 High-Resolution Diagrams & Benchmark Curves
 
 ---
 
